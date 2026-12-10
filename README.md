@@ -1,7 +1,7 @@
 # Elebeth M. Rollorata | Portfolio Website
 Responsive personal portfolio for IT110 (Web Systems and Technologies), Caraga State University.
 
-**Live site:** https://elebeth-rollorata.vercel.app
+**Live site:** https://elebeth-rollorata-m.vercel.app/
 **Sections:** Home, About, Projects, Skills, Contact
 **Features:** responsive navbar, dark mode, project filter, validated contact form
 **Tech:** HTML5, CSS3 (Flexbox/Grid), vanilla JavaScript
