@@ -1,0 +1,434 @@
+/* COLORS  */
+:root {
+  --bg: #ccf3ed;          /* page background */
+  --alt: #eaedf6;         /* background of every second section */
+  --ink: #183269;         /* main text */
+  --muted: #323c5d;       /* softer text */
+  --accent: #2a87b5;      /* buttons and links */
+  --accent-ink: #ffffff;  /* text on top of accent */
+  --card: #ffffff;        /* cards and inputs */
+  --line: #d5daea;        /* borders */
+  --warm: #234b77;        /* highlight: photo border, focus ring */
+  --r: 14px;              /* rounded corners */
+}
+
+/* Dark mode: JavaScript adds data-theme="dark" to the page */
+:root[data-theme="dark"] {
+  --bg: #0e1424;
+  --alt: #141c33;
+  --ink: #eef1fb;
+  --muted: #a9b3d1;
+  --accent: #6f93ff;
+  --accent-ink: #0e1424;
+  --card: #18213b;
+  --line: #2a3558;
+  --warm: #8fb4e3;
+}
+
+/*  2. BASICS  */
+* {
+  box-sizing: border-box;   /* padding stays inside the width */
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth jump to sections */
+  scroll-padding-top: 72px; /* keeps titles clear of the sticky header */
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3 {
+  font-family: "Sora", sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Outline shown when using the keyboard */
+:focus-visible {
+  outline: 3px solid var(--warm);
+  outline-offset: 3px;
+}
+
+/* "Skip to content" link, hidden until focused */
+.skip {
+  position: absolute;
+  left: -999px;
+  background: var(--warm);
+  color: #ffffff;
+  padding: 8px 16px;
+  z-index: 20;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Centers content and limits its width */
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.narrow {
+  max-width: 720px;
+}
+
+/*  3. HEADER AND NAVIGATION (phone layout first)  */
+.site-header {
+  position: sticky;   /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;                    /* logo and button side by side */
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: "Sora", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+/* On phones the menu is hidden until the button adds .open */
+.nav-links {
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 0;
+}
+.nav-links.open {
+  display: flex;
+}
+.nav-links a {
+  display: block;
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Menu button and dark mode button */
+.menu-btn,
+.theme-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/*  4. HOME  */
+.hero {
+  padding: 64px 0 48px;
+}
+
+.hero-grid {
+  display: grid;      /* one column on phones */
+  gap: 32px;
+  align-items: center;
+}
+
+.hello {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 4px 0 16px;
+}
+
+.role {
+  font-family: "Sora", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 22ch;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 16px 0 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;            /* fully rounded */
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translateY(-2px);     /* small lift on hover */
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Profile photo */
+.photo img {
+  display: block;
+  width: 260px;
+  max-width: 70vw;
+  aspect-ratio: 1;                 /* keeps it square */
+  object-fit: cover;
+  margin: 0 auto;
+  border-radius: 50% 50% 50% 12%;
+  border: 6px solid var(--warm);
+}
+
+/*  5. SECTIONS (About)  */
+.section {
+  padding: 64px 0;
+}
+.alt {
+  background: var(--alt);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.narrow p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* Small fact list: columns fit automatically */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.facts li {
+  border-left: 4px solid var(--warm);
+  padding-left: 12px;
+}
+.facts strong {
+  display: block;
+}
+
+/*  6. PROJECTS  */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.chip.active {                      /* the selected filter */
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;       /* 1 column on phones */
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.card.hide {                        /* JavaScript adds this to hide a card */
+  display: none;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: var(--accent);
+}
+.card-body {
+  padding: 20px;
+}
+.card-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+.card-body p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin-bottom: 12px;
+}
+
+/*  7. SKILLS  */
+.skills {
+  list-style: none;
+  padding: 0;
+  max-width: 640px;
+  display: grid;
+  gap: 16px;
+}
+.skills li {
+  display: grid;
+  grid-template-columns: 150px 1fr;   /* name | bar */
+  gap: 16px;
+  align-items: center;
+  font-weight: 500;
+}
+meter {
+  width: 100%;
+  height: 14px;
+}
+
+/*  8. CONTACT FORM  */
+form {
+  display: grid;
+  gap: 6px;
+}
+label {
+  font-weight: 700;
+  margin-top: 10px;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: inherit;
+}
+.err {                              /* error messages */
+  color: #d63b3b;
+  min-height: 1.2em;
+}
+:root[data-theme="dark"] .err {
+  color: #ff8d8d;
+}
+form .btn {
+  margin-top: 12px;
+  justify-self: start;
+}
+.status {
+  color: var(--accent);
+  font-weight: 700;
+}
+.links {
+  margin-top: 24px;
+}
+
+/*  9. FOOTER  */
+.footer {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/*  10. BIGGER SCREENS
+   The styles above are for phones. These rules add changes
+   only when the screen is at least this wide. */
+
+/* Tablet (576px and up): 2 project columns */
+@media (min-width: 576px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop (992px and up) */
+@media (min-width: 992px) {
+  .menu-btn {
+    display: none;                  /* no menu button needed */
+  }
+  .nav-links {
+    display: flex;                  /* menu always visible, in a row */
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 24px;
+    padding: 0;
+  }
+  .hero {
+    padding: 96px 0 80px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.4fr 1fr;   /* text / photo */
+  }
+  h1 {
+    font-size: 4.5rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+  }
+  .role {
+    font-size: 1.6rem;
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Respect people who turn off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
