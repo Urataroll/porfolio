@@ -35,7 +35,7 @@ document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click'
 
 // 4. Contact form validation, then opens the visitor's mail app
 const form = document.getElementById('form');
-const RECIPIENT = 'juan.delacruz@example.com'; // TODO: your email
+const RECIPIENT = 'urataroll@gmail.com'; 
 form.addEventListener('submit', e => {
   e.preventDefault();
   const name = form.name.value.trim(), email = form.email.value.trim(), msg = form.msg.value.trim();
